@@ -123,6 +123,9 @@ this.offsetY = 0;
         shape.y
       );
     }
+    if (this.shapes.every(shape => shape.matched)) {
+  window.location.href = "index.html";
+}
   }
 
   function mousePressed() {
