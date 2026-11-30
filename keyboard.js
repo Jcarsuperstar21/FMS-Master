@@ -2,6 +2,7 @@ export class Keyboard {
 
   constructor() {
     this.inputColors = ["lightpink", "navy", "turquoise", "yellow", "darkbrown", "magenta", "maroon", "blue", "purple", "orange"];
+    this.completionUntil = 0;
 
     this.resetPattern();
   }
@@ -14,97 +15,138 @@ export class Keyboard {
   drawKeyboard() {
     background("lightblue");
 
+    const scale = Math.min(width / 1280, height / 720);
+    const offsetX = (width - 1280 * scale) / 2;
+    const offsetY = (height - 720 * scale) / 2;
+    const scaled = (x, y, w, h) => [offsetX + x * scale, offsetY + y * scale, w * scale, h * scale];
+
+    const drawRect = (x, y, w, h, radius) => {
+      const r = scaled(x, y, w, h);
+      rect(r[0], r[1], r[2], r[3], radius * scale);
+    };
+
+    const drawText = (value, x, y, size) => {
+      textSize(size * scale);
+      text(value, offsetX + x * scale, offsetY + y * scale);
+    };
+
     //structure of the keyboard 
     fill("black");
     strokeWeight(3);
     fill("green");
-    rect(50, 250, 1175, 410, 40);
+    drawRect(50, 250, 1175, 410, 40);
 
     fill("black");
     strokeWeight(4);
     fill("lightgreen");
-    rect(70, 50, 1125, 200, 40);
+    drawRect(70, 50, 1125, 200, 40);
 
     //keys of the keyboard (10 keys)
     strokeWeight(3);
     fill(this.inputColors[0]);
-    rect(130, 300, 110, 110, 20);
-    textSize(32);
-    text("0", 1085, 505);
+    drawRect(130, 300, 110, 110, 20);
+    drawText("0", 1085, 505, 32);
 
     fill(this.inputColors[1]);
-    rect(355, 300, 110, 110, 20);
-    textSize(32);
-    text("1", 185, 355);
+    drawRect(355, 300, 110, 110, 20);
+    drawText("1", 185, 355, 32);
 
     fill(this.inputColors[2]);
-    rect(580, 300, 110, 110, 20);
-    textSize(32);
-    text("2", 410, 355);
+    drawRect(580, 300, 110, 110, 20);
+    drawText("2", 410, 355, 32);
 
     fill(this.inputColors[3]);
-    rect(805, 300, 110, 110, 20);
-    textSize(32);
-    text("3", 635, 355);
+    drawRect(805, 300, 110, 110, 20);
+    drawText("3", 635, 355, 32);
 
     fill(this.inputColors[4]);
-    rect(1030, 300, 110, 110, 20);
-    textSize(32);
-    text("4", 860, 355);
+    drawRect(1030, 300, 110, 110, 20);
+    drawText("4", 860, 355, 32);
 
     fill(this.inputColors[5]);
-    rect(130, 450, 110, 110, 20);
-    textSize(32);
-    text("5", 1085, 355);
+    drawRect(130, 450, 110, 110, 20);
+    drawText("5", 1085, 355, 32);
 
     fill(this.inputColors[6]);
-    rect(355, 450, 110, 110, 20);
-    textSize(32);
-    text("6", 185, 505);
+    drawRect(355, 450, 110, 110, 20);
+    drawText("6", 185, 505, 32);
 
     fill(this.inputColors[7]);
-    rect(580, 450, 110, 110, 20);
-    textSize(32);
-    text("7", 410, 505);
+    drawRect(580, 450, 110, 110, 20);
+    drawText("7", 410, 505, 32);
 
     fill(this.inputColors[8]);
-    rect(805, 450, 110, 110, 20);
-    textSize(32);
-    text("8", 635, 505);
+    drawRect(805, 450, 110, 110, 20);
+    drawText("8", 635, 505, 32);
 
     fill(this.inputColors[9]);
-    rect(1030, 450, 110, 110, 20);
-    textSize(32);
-    text("9", 860, 505);
+    drawRect(1030, 450, 110, 110, 20);
+    drawText("9", 860, 505, 32);
 
     //Extra keys of the keyboard (3 keys)
     fill("grey");
-    rect(297.5, 590, 675, 60, 20);
-    rect(130, 590, 130, 60, 20);
-    rect(1010, 590, 130, 60, 20);
+    drawRect(297.5, 590, 675, 60, 20);
+    drawRect(130, 590, 130, 60, 20);
+    drawRect(1010, 590, 130, 60, 20);
 
     //Output Keys
     strokeWeight(3);
     fill(this.outputColors[0]);
-    rect(160, 80, 130, 130, 20);
+    drawRect(160, 80, 130, 130, 20);
 
     fill(this.outputColors[1]);
-    rect(360, 80, 130, 130, 20);
+    drawRect(360, 80, 130, 130, 20);
 
     fill(this.outputColors[2]);
-    rect(551, 80, 130, 130, 20);
+    drawRect(551, 80, 130, 130, 20);
 
     fill(this.outputColors[3]);
-    rect(752, 80, 130, 130, 20);
+    drawRect(752, 80, 130, 130, 20);
 
     fill(this.outputColors[4]);
-    rect(943, 80, 130, 130, 20);
+    drawRect(943, 80, 130, 130, 20);
 
     fill("black");
-    textSize(32);
-    text("Match the Colors, Press the Keys in Order!", 635, 25);
+    textAlign(CENTER, CENTER);
+    drawText("Match the Colors, Press the Keys in Order!", 635, 25, 32);
+    if (millis() < this.completionUntil) {
+      drawText("pattern complete", windowWidth/2, windowHeight/3, 24);
+    }
 
+    this.drawBackButton();
   }
+
+  drawBackButton() {
+    const scale = Math.min(width / 1280, height / 720);
+    const buttonWidth = 130 * scale;
+    const buttonHeight = 45 * scale;
+    const buttonX = 20 * scale;
+    const buttonY = height - 65 * scale;
+    const isHovered = mouseX >= buttonX && mouseX <= buttonX + buttonWidth &&
+      mouseY >= buttonY && mouseY <= buttonY + buttonHeight;
+
+    push();
+    rectMode(CORNER);
+    textAlign(CENTER, CENTER);
+    stroke(0);
+    strokeWeight(2);
+    fill(isHovered ? "lightgray" : "white");
+    rect(buttonX, buttonY, buttonWidth, buttonHeight, 10 * scale);
+    noStroke();
+    fill(0);
+    textSize(20 * scale);
+    text("Back", buttonX + buttonWidth / 2, buttonY + buttonHeight / 2);
+    pop();
+  }
+
+  handleMouseClick() {
+    const scale = Math.min(width / 1280, height / 720);
+    const buttonX = 20 * scale;
+    const buttonY = height - 65 * scale;
+    return mouseX >= buttonX && mouseX <= buttonX + 130 * scale &&
+      mouseY >= buttonY && mouseY <= buttonY + 45 * scale;
+  }
+
   handleKeyPress(pressedKey) {
     console.log(`Key pressed: ${pressedKey}`);
       if (!/^[0-9]$/.test(pressedKey)) {
@@ -116,16 +158,10 @@ export class Keyboard {
       if (this.inputColors[inputIndex] !== this.outputColors[this.currentOutputIndex]) {
         return;
       }
-      console.log('correct');
       this.currentOutputIndex++;
       if (this.currentOutputIndex === this.outputColors.length) {
         this.resetPattern();
-
-        // Add completion animation or sound effect here
-        }
+        this.completionUntil = millis() + 2000;
       }
-    }
-
-  //Detecting key presses and implementing functionality(Using if statements with true/false conditions)
-
-  //Add sound effects (maybe) and/or completion animations when the user presses the correct key in the correct order/completes the pattern.
+  }
+}
