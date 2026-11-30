@@ -53,6 +53,8 @@ export class LetterTraceRunner {
         text("Congratulations! You have completed the letter tracing game!", width/2, height/4);
         fill(255);
         rect(width / 4, height / 2, width / 2, height / 8);
+        fill(0);
+        text("Go to Home Screen", width / 4, height / 2, width / 2, height / 8);
     }
 
 

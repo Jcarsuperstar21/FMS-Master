@@ -110,7 +110,7 @@ function drawHomeScreen() {
   textAlign(CENTER, CENTER);
   fill('black');
   textSize(64);
-  text("Demo", width / 4, height / 6 - 100, width / 2, height / 8);
+  text("Fine Motor Skills Trainer", width / 4, height / 6 - 100, width / 2, height / 8);
   
   //Text for Gael's Game (#1)
   textAlign(CENTER, CENTER);
@@ -146,22 +146,6 @@ function drawScreen1() {
 
 //Aliya's section
 function drawScreen2() {
-  background(245);
-  strokeWeight(10);
-// target
-  fill(220);
-  circle(1000, 100,100);
-// target
-  fill(220);
-  rect(950, 200, 100);
-
-  line(540, 0, 540, 1920);
-  // draggable
-  fill(0, 190, 180);
-  circle (circleX, circleY, 100);
-  // draggbale
-  fill(200, 0, 20);
-  rect(rectX, rectY, 100);
 }
 
 //Jack's section
