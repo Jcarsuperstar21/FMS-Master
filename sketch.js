@@ -196,6 +196,11 @@ function keyPressed() {
 }
 
 function mouseClicked() {
+  //Logic for Gael's game (#1)
+  if (currentScreen === "screen1" && keyboard_game_runner.handleMouseClick()) {
+    currentScreen = "home";
+    return;
+  }
   //Logic for Pranay's Game (#4)
   if (arrow_game_runner.start_button.mouse_is_hovering() && arrow_game_runner.on_start_menu) {
       if (arrow_game_runner.on_start_menu) {
