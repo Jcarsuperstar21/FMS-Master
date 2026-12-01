@@ -202,7 +202,7 @@ function mouseClicked() {
     return;
   }
   //Logic for Pranay's Game (#4)
-  if (arrow_game_runner.start_button.mouse_is_hovering() && arrow_game_runner.on_start_menu) {
+  if (arrow_game_runner.on_start_menu && arrow_game_runner.start_button.mouse_is_hovering()) {
       if (arrow_game_runner.on_start_menu) {
       game_4_started = true;
       arrow_game_runner.on_start_menu = false;
