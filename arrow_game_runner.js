@@ -108,77 +108,87 @@ export class ArrowGameRunner {
       [new LeftArrow('red', this.left_arrow_start, 10 * windowHeight / 16, this.arrow_img)],
       
       // 15. Single (Total: 25)
-      // [new UpArrow('red', this.up_arrow_start, 10 * windowHeight / 16, this.arrow_img)],
+      [new UpArrow('red', this.up_arrow_start, 10 * windowHeight / 16, this.arrow_img)],
       
-      // // 16. Double (Total: 27)
-      // [
-      //   new LeftArrow('red', this.left_arrow_start, 10 * windowHeight / 16, this.arrow_img),
-      //   new DownArrow('red', this.down_arrow_start, 10 * windowHeight / 16, this.arrow_img)
-      // ],
+      // 16. Double (Total: 27)
+      [
+        new LeftArrow('red', this.left_arrow_start, 10 * windowHeight / 16, this.arrow_img),
+        new DownArrow('red', this.down_arrow_start, 10 * windowHeight / 16, this.arrow_img)
+      ],
       
-      // // 17. Single (Total: 28)
-      // [new RightArrow('red', this.right_arrow_start, 10 * windowHeight / 16, this.arrow_img)],
+      // 17. Single (Total: 28)
+      [new RightArrow('red', this.right_arrow_start, 10 * windowHeight / 16, this.arrow_img)],
       
-      // // 18. Triple (Total: 31)
-      // [
-      //   new LeftArrow('red', this.left_arrow_start, 10 * windowHeight / 16, this.arrow_img),
-      //   new UpArrow('red', this.up_arrow_start, 10 * windowHeight / 16, this.arrow_img),
-      //   new RightArrow('red', this.right_arrow_start, 10 * windowHeight / 16, this.arrow_img)
-      // ],
+      // 18. Triple (Total: 31)
+      [
+        new LeftArrow('red', this.left_arrow_start, 10 * windowHeight / 16, this.arrow_img),
+        new UpArrow('red', this.up_arrow_start, 10 * windowHeight / 16, this.arrow_img),
+        new RightArrow('red', this.right_arrow_start, 10 * windowHeight / 16, this.arrow_img)
+      ],
       
-      // // 19. Single (Total: 32)
-      // [new DownArrow('red', this.down_arrow_start, 10 * windowHeight / 16, this.arrow_img)],
+      // 19. Single (Total: 32)
+      [new DownArrow('red', this.down_arrow_start, 10 * windowHeight / 16, this.arrow_img)],
       
-      // // 20. Double (Total: 34)
-      // [
-      //   new UpArrow('red', this.up_arrow_start, 10 * windowHeight / 16, this.arrow_img),
-      //   new RightArrow('red', this.right_arrow_start, 10 * windowHeight / 16, this.arrow_img)
-      // ],
+      // 20. Double (Total: 34)
+      [
+        new UpArrow('red', this.up_arrow_start, 10 * windowHeight / 16, this.arrow_img),
+        new RightArrow('red', this.right_arrow_start, 10 * windowHeight / 16, this.arrow_img)
+      ],
       
-      // // 21. Double (Total: 36)
-      // [
-      //   new LeftArrow('red', this.left_arrow_start, 10 * windowHeight / 16, this.arrow_img),
-      //   new UpArrow('red', this.up_arrow_start, 10 * windowHeight / 16, this.arrow_img)
-      // ],
+      // 21. Double (Total: 36)
+      [
+        new LeftArrow('red', this.left_arrow_start, 10 * windowHeight / 16, this.arrow_img),
+        new UpArrow('red', this.up_arrow_start, 10 * windowHeight / 16, this.arrow_img)
+      ],
       
-      // // 22. Triple (Total: 39)
-      // [
-      //   new LeftArrow('red', this.left_arrow_start, 10 * windowHeight / 16, this.arrow_img),
-      //   new DownArrow('red', this.down_arrow_start, 10 * windowHeight / 16, this.arrow_img),
-      //   new RightArrow('red', this.right_arrow_start, 10 * windowHeight / 16, this.arrow_img)
-      // ],
+      // 22. Triple (Total: 39)
+      [
+        new LeftArrow('red', this.left_arrow_start, 10 * windowHeight / 16, this.arrow_img),
+        new DownArrow('red', this.down_arrow_start, 10 * windowHeight / 16, this.arrow_img),
+        new RightArrow('red', this.right_arrow_start, 10 * windowHeight / 16, this.arrow_img)
+      ],
       
-      // // 23. Single (Total: 40)
-      // [new UpArrow('red', this.up_arrow_start, 10 * windowHeight / 16, this.arrow_img)],
+      // 23. Single (Total: 40)
+      [new UpArrow('red', this.up_arrow_start, 10 * windowHeight / 16, this.arrow_img)],
       
-      // // 24. Single (Total: 41)
-      // [new DownArrow('red', this.down_arrow_start, 10 * windowHeight / 16, this.arrow_img)],
+      // 24. Single (Total: 41)
+      [new DownArrow('red', this.down_arrow_start, 10 * windowHeight / 16, this.arrow_img)],
       
-      // // 25. Double (Total: 43)
-      // [
-      //   new LeftArrow('red', this.left_arrow_start, 10 * windowHeight / 16, this.arrow_img),
-      //   new RightArrow('red', this.right_arrow_start, 10 * windowHeight / 16, this.arrow_img)
-      // ],
+      // 25. Double (Total: 43)
+      [
+        new LeftArrow('red', this.left_arrow_start, 10 * windowHeight / 16, this.arrow_img),
+        new RightArrow('red', this.right_arrow_start, 10 * windowHeight / 16, this.arrow_img)
+      ],
       
-      // // 26. Double (Total: 45)
-      // [
-      //   new UpArrow('red', this.up_arrow_start, 10 * windowHeight / 16, this.arrow_img),
-      //   new DownArrow('red', this.down_arrow_start, 10 * windowHeight / 16, this.arrow_img)
-      // ],
+      // 26. Double (Total: 45)
+      [
+        new UpArrow('red', this.up_arrow_start, 10 * windowHeight / 16, this.arrow_img),
+        new DownArrow('red', this.down_arrow_start, 10 * windowHeight / 16, this.arrow_img)
+      ],
       
-      // // 27. Triple (Total: 48)
-      // [
-      //   new UpArrow('red', this.up_arrow_start, 10 * windowHeight / 16, this.arrow_img),
-      //   new DownArrow('red', this.down_arrow_start, 10 * windowHeight / 16, this.arrow_img),
-      //   new RightArrow('red', this.right_arrow_start, 10 * windowHeight / 16, this.arrow_img)
-      // ],
+      // 27. Triple (Total: 48)
+      [
+        new UpArrow('red', this.up_arrow_start, 10 * windowHeight / 16, this.arrow_img),
+        new DownArrow('red', this.down_arrow_start, 10 * windowHeight / 16, this.arrow_img),
+        new RightArrow('red', this.right_arrow_start, 10 * windowHeight / 16, this.arrow_img)
+      ],
       
-      // // 28. Double (Total: 50)
-      // [
-      //   new LeftArrow('red', this.left_arrow_start, 10 * windowHeight / 16, this.arrow_img),
-      //   new UpArrow('red', this.up_arrow_start, 10 * windowHeight / 16, this.arrow_img)
-      // ]
+      // 28. Double (Total: 50)
+      [
+        new LeftArrow('red', this.left_arrow_start, 10 * windowHeight / 16, this.arrow_img),
+        new UpArrow('red', this.up_arrow_start, 10 * windowHeight / 16, this.arrow_img)
+      ]
     ];
+
+    // Randomly offset each arrow in 12.75px steps from 0px to -51px.
+    const vertical_offsets = [-51*2, -51*3, -51*4];
+    for (let group of this.arrow_list) {
+      let i = 1;
+      for (let arrow of group) {
+        if (i > 1) arrow.y -= random(vertical_offsets);
+        i++;
+      }
+    }
 
     // Calculate total arrows for accurate statistics at the end of the game
     this.total_arrows = 0;
@@ -290,7 +300,7 @@ export class ArrowGameRunner {
     }
 
     // Checking if the active note group went past the end zone
-    if (unhit_arrows.length > 0 && unhit_arrows[0].dist_from_end() < 0) {
+    if (unhit_arrows.length > 0 && unhit_arrows[0].dist_from_end() < -25) {
         // Calculate misses, avoiding double penalization if wrong keys were already pressed for this group
         let remaining_to_miss = unhit_arrows.length - this.stats[3];
         if (remaining_to_miss > 0) {
@@ -350,12 +360,12 @@ export class ArrowGameRunner {
       this.assign_anim(key_code);
       let dist = target_arrow.dist_from_end();
       
-      if (dist <= 25) {
+      if (0 <= dist && dist <= 50) {
         this.set_msg("Perfect!");
         this.stats[0]++;
         target_arrow.hit = true;
       }
-      else if (dist <= 50) {
+      else if (-25 <= dist && dist <= 75) {
         this.set_msg("Good!");
         this.stats[1]++;
         target_arrow.hit = true;
